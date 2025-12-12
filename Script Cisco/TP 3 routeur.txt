@@ -1,0 +1,191 @@
+TP3 routeur
+
+!!SW0
+
+enable
+Configure Terminal
+hostname SW0
+enable secret Cisco10
+enable password simple
+
+!!mdp telnet
+Line vty 0 4 
+Password Telnet20
+login
+transport input telnet
+exit
+
+!!mdp console
+line console 0
+password Console30
+login
+end
+
+// !!Configurer la carte réseau FastEthernet2/1 :
+conf t
+interface fastEthernet2/1
+//ip address 192.168.100.254 255.255.255.0
+no shutdown
+exit
+
+!!Pour desactiver la recherche DNS
+No ip domain-lookup
+
+!!Sauvegarder sa config
+End
+write
+
+------------------
+
+!!SW1
+
+enable
+Configure Terminal
+hostname SW1
+enable secret Cisco10
+enable password simple
+
+!!mdp telnet
+Line vty 0 4 
+Password Telnet20
+login
+transport input telnet
+exit
+
+!!mdp console
+line console 0
+password Console30
+login
+end
+
+// !!Configurer la carte réseau FastEthernet2/1 :
+conf t
+interface fastEthernet2/1
+no shutdown
+exit
+
+!!Pour desactiver la recherche DNS
+No ip domain-lookup
+
+!!Sauvegarder sa config
+End
+write
+
+-------------
+
+!!R2
+Enable
+Conf t
+hostname R2
+Router eigrp 404
+No auto-summary
+Network 192.168.169.0 0.0.0.255
+Network 192.168.100.0 0.0.0.255
+Network 192.168.0.8 0.0.0.3
+Network 192.168.0.0 0.0.0.3
+
+Enable
+Conf t
+Interface se0/1
+Ip address 192.168.0.1 255.255.255.252
+No shutdown
+Clock rate 4000000
+Interface se0/0
+Ip address 192.168.0.9 255.255.255.252
+No shutdown
+Clock rate 4000000
+Interface fa0/0
+Ip address 192.168.100.254 255.255.255.0
+No shutdown
+Interface fa1/0
+Ip address 192.168.169.1 255.255.255.0
+No shutdown
+end
+write
+
+
+-------------
+
+!!R1
+Enable
+Conf t
+hostname R1
+Router eigrp 404
+No auto-summary
+Network 10.0.0.0 0.0.0.3
+Network 192.168.0.4 0.0.0.3
+Network 192.168.0.0 0.0.0.3
+
+Enable
+Conf t
+Interface se0/1
+Ip address 192.168.0.2 255.255.255.252
+No shutdown
+Clock rate 4000000
+Interface se0/0
+Ip address 192.168.0.5 255.255.255.252
+No shutdown
+Clock rate 4000000
+Interface fa0/0
+Ip address 10.0.0.1 255.255.255.252
+No shutdown
+end
+write
+
+
+-------------
+
+!!R3
+
+Enable
+Conf t
+hostname R3
+Router eigrp 404
+No auto-summary
+Network 192.168.0.4 0.0.0.3
+Network 192.168.0.8 0.0.0.3
+Network 192.168.200.0 0.0.0.255
+
+Enable
+Conf t
+Interface se0/1
+Ip address 192.168.0.6 255.255.255.252
+No shutdown
+Interface se0/0
+Ip address 192.168.0.8 255.255.255.252
+No shutdown
+Interface fa0/0
+Ip address 192.168.200.254 255.255.255.0
+No shutdown
+end
+write
+
+
+-------------
+
+!!R4
+
+Enable
+Conf t
+hostname R4
+Router eigrp 404
+No auto-summary
+Network 10.0.0.0 0.0.0.3
+Network 172.16.0.0 0.0.255.255
+
+Enable
+Conf t
+Interface fa0/0
+Ip address 172.16.255.254 255.255.0.0
+No shutdown
+Interface fa1/0
+Ip address 10.0.0.2 255.255.0.0
+No shutdown
+end
+write
+
+
+--------------
+
+
+

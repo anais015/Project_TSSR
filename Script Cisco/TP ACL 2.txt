@@ -1,0 +1,111 @@
+TP ACL 2
+
+!!GAD
+
+Enable
+Conf t
+hostname GAD
+enable secret cisco
+enable password simple
+
+!!mdp telnet
+
+Line vty 0 4 
+Password class
+login
+transport input telnet
+exit
+
+Router rip
+version 2
+No auto-summary
+Network 192.168.1.0
+Network 192.168.2.0
+
+Interface fa0/0
+Ip address 192.168.1.1 255.255.255.0
+No shutdown
+end
+write
+
+conf t
+Interface se0/0
+Ip address 192.168.2.1 255.255.255.0
+No shutdown
+Clock rate 4000000
+end
+write
+
+----------------------------------
+
+!!BHM
+
+Enable
+Conf t
+hostname BHM
+enable secret cisco
+enable password simple
+
+!!mdp telnet
+
+Line vty 0 4 
+Password class
+login
+transport input telnet
+exit
+
+conf t
+Router rip
+version 2
+No auto-summary
+Network 192.168.3.0
+Network 192.168.2.0
+
+conf t
+Interface fa0/0
+Ip address 192.168.3.1 255.255.255.0
+No shutdown
+end
+write
+
+conf t
+Interface se0/0
+Ip address 192.168.2.2 255.255.255.0
+No shutdown
+end
+write
+
+
+---------------------------------------
+
+!! GAD internet
+
+conf t
+Interface lo0
+Ip address 172.16.1.1 255.255.255.0
+exit
+router rip
+network 172.16.0.0
+^z
+end
+write
+
+
+---------------------------------------
+
+!!BHM
+
+Interface fa0/0
+access-list 15 deny 192.168.3.2 0.0.0.0
+Interface fa0/0
+access-list 15 permit 192.168.3.0 255.255.255.255
+Interface fa0/0
+ip access-group 15 in
+
+--------------------------------------
+
+!!Vérification
+
+show access-lists
+show ip interface
+

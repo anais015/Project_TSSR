@@ -1,0 +1,34 @@
+TP 1 routeur
+
+!!Sur R129
+Enable
+Conf t
+Interface fa0/0
+Ip address 192.168.101.1 255.255.255.0
+No shutdown
+Interface se0/0
+Ip address 192.168.100.129 255.255.255.252
+No shutdown
+Clock rate 4000000
+
+enable
+conf t
+ip route 192.168.99.0 255.255.255.0 192.168.100.130
+
+
+
+
+!!Sur R130
+Enable
+Conf t
+Interface fa0/0
+Ip address 192.168.99.1 255.255.255.0
+No shutdown
+Interface se0/0
+Ip address 192.168.100.130 255.255.255.252
+No shutdown
+
+enable
+conf t
+ip route 192.168.101.0 255.255.255.0 192.168.100.129
+

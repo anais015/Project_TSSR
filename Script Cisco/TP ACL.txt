@@ -1,0 +1,68 @@
+TP 11 - ACL 
+
+!!GAD
+
+!!Etape 1
+
+Enable
+Conf t
+hostname GAD
+enable secret classe
+enable password simple
+
+!!mdp telnet
+Line vty 0 4 
+Password cisco
+login
+transport input telnet
+exit
+
+Interface fa0/0
+Ip address 192.168.14.1 255.255.255.0
+No shutdown
+end
+write
+
+!!Etape 2
+
+IP machine
+
+!!Etape 3
+
+copy running-config startup-config
+
+!!Etape 4
+
+Ping
+
+!!Etape 5
+!!ACL
+
+!!Etape 1 =  CREER LA REGLE
+access-list 1 deny 192.168.14.0 0.0.0.255
+access-list 1 permit any
+
+
+!! Etape 7
+
+!!ETAPE 2  = On applique la regle 1 sur l'interface FA0/0 en entrée
+Interface fa0/0
+ip access-group 1 in
+
+!!Etape 9 (ok)
+
+access-list 2 deny 192.168.14.16 0.0.0.254 
+access-list 2 permit 192.168.14.5 0.0.0.254
+
+//0000 0001
+
+!!Etape 10
+
+no ip access-group 1 in
+ip access-group 2 in
+
+//no ip access-group 1 out
+
+
+
+

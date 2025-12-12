@@ -1,0 +1,43 @@
+Commande de base Cisco
+!!Passer en mode admin :
+enable
+!!Passer en mode de configuration :
+Configure Terminal
+!!Renommer l’equipement : 
+hostname Paris
+!!Ajouter un mot de passe enable chiffré : 
+enable secret tssr
+!!Ajouter un mot de passe enable old version IOS : 
+enable password simple
+!!Ajouter un mot de passe telnet :
+Line vty 0 4 
+Password rezo
+login
+exit
+!!Configurer la carte réseau FastEthernet0/1 :
+interface fastEthernet0/1
+ip address 192.168.0.254 255.255.255.0
+no shutdown
+exit
+
+!!Pour desactiver la recherche DNS
+No ip domain-lookup
+
+!!Sauvegarder sa config
+End
+write
+
+
+//
+
+!!Mettre son equipement à l’heure
+!!En mode enable
+clock set 11:52:00 3 oct 2025
+
+!!Pour visualiser la configuration courrante
+Show running-config
+
+!!Pour lancer une commande en mode enable 
+!!dans un autre mode, on peut utiliser la commande do
+R1(config)#do show running-config
+ 

@@ -1,0 +1,16 @@
+chap 6 - Vlan - commutateur
+
+Virtual Local Area Network
+
+VLAN Niv 1 -> couche Physique 
+On définit les VLAN en fonction des interfaces switch
+
+VLAN Niv 2 -> Liaison des datas - @MAC
+On définit les VLAN en fonction des @mac des machines
+
+VLAN Niv 3 -> réseau - @ip
+On définit les VLAN en fonction des @ip des machines
+
+VLAN Niv 4 -> Utilisateur 
+On définit les VLAN en fonction du login et du mdp user.
+

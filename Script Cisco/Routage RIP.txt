@@ -1,0 +1,69 @@
+Routage RIP
+Syntaxe
+router rip
+No auto-summary
+version 2
+network x.x.x.x branché au routeur
+network y.y.y.y branché au routeur
+
+!!Sur R1
+Enable
+conf t
+router rip
+No auto-summary
+version 2
+network 200.158.1.0
+network 100.15.1.0
+
+!!Sur R2
+Enable
+conf t
+router rip
+version 2
+network 179.58.1.0
+network 100.15.1.0
+
+!!Sur R3
+Enable
+conf t
+router rip
+version 2
+network 179.58.1.0
+network 64.0.0.0
+network 25.0.0.0
+
+!!Sur R4
+Enable
+conf t
+router rip
+version 2
+network 64.0.0.0
+network 193.15.15.0
+
+!!Sur R5
+Enable
+conf t
+router rip
+version 2
+network 193.15.15.0
+network 100.55.0.0
+
+!!Sur R6
+Enable
+conf t
+router rip
+version 2
+network 100.55.0.0
+network 200.18.100.0
+network 200.18.99.0
+network 8.8.8.8
+
+!!Sur R7
+Enable
+conf t
+router rip
+version 2
+network 200.18.100.0
+network 25.0.0.0
+
+

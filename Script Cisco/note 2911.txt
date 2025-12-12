@@ -1,0 +1,25 @@
+enable
+Configure Terminal
+hostname Raoul
+enable secret cisco
+enable password simple
+Line vty 0 4 
+Password distance
+login
+exit
+interface GigabitEthernet0/0
+ip address 10.255.255.254 255.0.0.0
+no shutdown
+exit
+No ip domain-lookup
+End
+write
+clock set 12:30:00 3 oct 2025
+write
+
+
+en
+conf t
+interface loopback0
+ip address 8.8.8.8 255.0.0.0
+exit

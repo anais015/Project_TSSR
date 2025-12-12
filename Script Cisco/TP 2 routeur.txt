@@ -1,0 +1,189 @@
+TP 2 routeur
+
+Config SW
+
+!!Switch R5
+
+enable
+Configure Terminal
+hostname SWR5
+enable secret Cisco1
+enable password simple
+
+!!mdp telnet
+Line vty 0 4 
+Password Telnet2
+login
+transport input telnet
+exit
+
+!!mdp console
+line console 0
+password Console3
+login
+end
+
+// !!Configurer la carte réseau FastEthernet0/1 :
+conf t
+interface fastEthernet7/1
+ip address 192.168.17.1 255.255.255.0
+no shutdown
+exit
+
+!!Pour desactiver la recherche DNS
+No ip domain-lookup
+
+!!Sauvegarder sa config
+End
+write
+
+!!Pour visualiser la configuration courante
+Show running-config
+
+--------
+
+!!Switch R4
+
+enable
+Configure Terminal
+hostname SWR4
+enable secret Cisco1
+enable password simple
+
+!!mdp telnet
+Line vty 0 4 
+Password Telnet2
+login
+transport input telnet
+exit
+
+!!mdp console
+line console 0
+password Console3
+login
+end
+
+!!Configurer la carte réseau FastEthernet0/1 :
+conf t
+interface fastEthernet3/1
+ip address 192.168.16.1 255.255.255.0
+no shutdown
+exit
+
+!!Pour desactiver la recherche DNS
+No ip domain-lookup
+
+!!Sauvegarder sa config
+End
+write
+
+
+-----------
+
+!!Switch R1
+
+enable
+Configure Terminal
+hostname SWR1
+enable secret Cisco1
+enable password simple
+
+!!mdp telnet
+Line vty 0 4 
+Password Telnet2
+login
+transport input telnet
+exit
+
+!!mdp console
+line console 0
+password Console3
+login
+end
+
+!!Configurer la carte réseau FastEthernet0/1 :
+conf t
+interface fastEthernet3/1
+ip address 192.168.16.1 255.255.255.0
+no shutdown
+exit
+
+!!Pour desactiver la recherche DNS
+No ip domain-lookup
+
+!!Sauvegarder sa config
+End
+write
+
+-------------
+
+!!R1
+
+Enable
+Conf t
+Interface fa0/0
+Ip address 192.168.17.1 255.255.255.0
+No shutdown
+Interface se0/0
+Ip address 10.20.0.9 255.255.255.252
+No shutdown
+Clock rate 4000000
+end
+write
+
+
+!!R2
+
+Enable
+Conf t
+Interface fa0/0
+Ip address 192.168.16.1 255.255.255.0
+No shutdown
+Interface se0/0
+Ip address 10.20.0.10 255.255.255.252
+Interface se0/1
+Ip address 10.16.0.10 255.255.255.252
+No shutdown
+end
+write
+
+!!R3
+
+Enable
+Conf t
+Interface fa0/0
+Ip address 192.168.15.1 255.255.255.0
+No shutdown
+Interface se0/0
+Ip address 10.16.0.9 255.255.255.252
+No shutdown
+Clock rate 4000000
+end
+write
+
+-----------------
+
+!! R1 chemin vers les autres réseaux (pas machine)
+
+enable
+conf t
+ip route 192.168.16.0 255.255.255.0 10.20.0.10
+ip route 192.168.15.0 255.255.255.0 10.20.0.10
+
+
+
+!! R2 chemin vers les autres réseaux (pas machine)
+
+enable
+conf t
+ip route 192.168.17.0 255.255.255.0 10.20.0.9
+ip route 192.168.15.0 255.255.255.0 10.16.0.9
+
+
+!! R3 chemin vers les autres réseaux (pas machine)
+
+enable
+conf t
+ip route 192.168.17.0 255.255.255.0 10.16.0.10
+ip route 192.168.16.0 255.255.255.0 10.16.0.10
+

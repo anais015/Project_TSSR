@@ -1,0 +1,21 @@
+!!Routeur
+
+En
+Conf t
+Int fa0/0
+Ip add 192.168.0.254 255.255.255.0
+No shut
+Int fa0/1 
+Ip add 10.255.255.254  255.0.0.0
+No shut
+
+
+!!ACL
+
+!!Etape 1 =  CREER LA REGLE
+access-list 72 deny host 192.168.0.1
+access-list 72 permit any
+
+!!ETAPE 2  = On applique la regle 72 sur l'interface FA0/1 en sortie
+interface fa0/1
+ip access-group 72 out
